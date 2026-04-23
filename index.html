@@ -3,168 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz de Progresión Aritmética</title>
+    <title>Desafío de Progresiones</title>
     <style>
-        :root {
-            --primary-color: #2c3e50;
-            --accent-color: #3498db;
-            --bg-color: #f4f7f6;
-            --text-color: #333;
-            --white: #ffffff;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            height: 100vh;
             margin: 0;
-            padding: 20px;
         }
-
-        .quiz-container {
-            background-color: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        .quiz-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        .progress-container {
             width: 100%;
-            max-width: 600px;
-            padding: 30px;
-        }
-
-        h1 {
-            text-align: center;
-            color: var(--primary-color);
-            margin-bottom: 30px;
-            font-size: 1.5rem;
-        }
-
-        .question {
-            display: none;
-        }
-
-        .question.active {
-            display: block;
-        }
-
-        .question-text {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .option-btn {
-            background-color: #f8f9fa;
-            border: 2px solid #dee2e6;
-            border-radius: 8px;
-            padding: 12px 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: left;
-            font-size: 1rem;
-        }
-
-        .option-btn:hover {
-            background-color: #e9ecef;
-            border-color: var(--accent-color);
-        }
-
-        .option-btn.correct {
-            background-color: #d4edda;
-            border-color: #28a745;
-            color: #155724;
-        }
-
-        .option-btn.wrong {
-            background-color: #f8d7da;
-            border-color: #dc3545;
-            color: #721c24;
-        }
-
-        .controls {
-            margin-top: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        #next-btn {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 10px 20px;
+            background: #eee;
+            height: 10px;
             border-radius: 5px;
-            cursor: pointer;
-            display: none;
-        }
-
-        #next-btn:hover {
-            background-color: #2980b9;
-        }
-
-        .score-container {
-            text-align: center;
-            display: none;
-        }
-
-        .progress-bar {
-            height: 8px;
-            background-color: #eee;
-            border-radius: 4px;
             margin-bottom: 20px;
         }
-
-        .progress {
-            height: 100%;
-            background-color: var(--accent-color);
+        #progress {
             width: 0%;
-            transition: width 0.3s;
-            border-radius: 4px;
+            height: 100%;
+            background: #3498db;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px;
+            border: 2px solid #3498db;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #3498db;
+            color: white;
+        }
+        .correct { background: #2ecc71 !important; color: white; border-color: #27ae60; }
+        .wrong { background: #e74c3c !important; color: white; border-color: #c0392b; }
+        #next-btn {
+            margin-top: 20px;
+            background: #2c3e50;
+            color: white;
+            display: none;
+            width: 100%;
         }
     </style>
 </head>
 <body>
 
-<div class="quiz-container">
-    <h1>Desafío: Progresiones Aritméticas</h1>
-    <div class="progress-bar">
-        <div class="progress" id="progress"></div>
-    </div>
+<div class="quiz-card">
+    <h2 id="title">Progresiones Aritméticas</h2>
+    <div class="progress-container"><div id="progress"></div></div>
     
-    <div id="quiz-content">
-        </div>
-
-    <div class="controls">
-        <span id="question-number">Pregunta 1 de 10</span>
-        <button id="next-btn">Siguiente</button>
-    </div>
-
-    <div id="result-area" class="score-container">
-        <h2>¡Cuestionario Finalizado!</h2>
+    <p id="question-number" style="color: #7f8c8d; font-weight: bold;"></p>
+    <p id="question-text" style="font-size: 18px; min-height: 50px;"></p>
+    
+    <div class="options" id="options-container"></div>
+    
+    <button id="next-btn">Siguiente Pregunta</button>
+    <div id="result-screen" style="display:none;">
+        <h3>¡Terminado!</h3>
         <p id="final-score"></p>
-        <button onclick="location.reload()" style="padding: 10px 20px; cursor: pointer;">Reiniciar</button>
+        <button onclick="location.reload()">Reiniciar Juego</button>
     </div>
 </div>
 
 <script>
     const questions = [
-        {
-            q: "Si $a_1 = 2$ y $d = 3$, ¿cuál es el valor del 5to término ($a_5$)?",
-            options: ["11", "14", "17", "20"],
-            correct: 1
-        },
-        {
-            q: "En una progresión con $d = 3$, si el 5to término es 14, ¿cuál es el primer término ($a_1$)?",
-            options: ["1", "2", "3", "5"],
-            correct: 1
-        },
-        {
-            q: "Si
+        { q: "Si el primer término es 2 y la diferencia es 3, ¿cuál es el 5to término?", ops: ["11", "14", "17", "20"], ans: 1 },
+        { q: "Si el 5to término es 14 y la diferencia es 3, ¿cuál es el 1er término?", ops: ["1", "2", "3", "4"], ans: 1 },
+        { q: "En la serie 2, 5, 8, 11, 14... ¿Cuál es la diferencia (d)?", ops: ["2", "3", "4", "5"], ans: 1 },
+        { q: "Si a1 = 2 y d = 3, ¿qué posición ocupa el número 14?", ops: ["4ta", "5ta", "6ta", "3ra"], ans: 1 },
+        { q: "¿Cuál es el 10mo término si a1 = 2 y d = 3?", ops: ["27", "29", "31", "33"], ans: 1 },
+        { q: "Si a1 = 2 y a10 = 29, ¿cuánto es la diferencia?", ops: ["3", "2", "4", "5"], ans: 0 },
+        { q: "Si d = 3 y a10 = 29, ¿cuál es el primer término?", ops: ["0", "1", "2", "3"], ans: 2 },
+        { q: "¿Cuál es el segundo término de la progresión (a1=2, d=3)?", ops: ["4", "5", "6", "7"], ans: 1 },
+        { q: "Si sumas el 1er término (2) y el 2do término (5), ¿cuánto da?", ops: ["6", "7", "8", "10"], ans: 1 },
+        { q: "Si an = 20, a1 = 2 y d = 3, ¿cuánto vale n?", ops: ["6", "7", "8", "9"], ans: 1 }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    const qText = document.getElementById('question-text');
+    const qNum = document.getElementById('question-number');
+    const opsCont = document.getElementById('options-container');
+    const nextBtn = document.getElementById('next-btn');
+    const progress = document.getElementById('progress');
+
+    function load() {
+        const current = questions[index];
+        qNum.innerText = `Pregunta ${index + 1} de 10`;
+        qText.innerText = current.q;
+        opsCont.innerHTML = "";
+        nextBtn.style.display = "none";
+        progress.style.width = (index / questions.length * 100) + "%";
+
+        current.ops.forEach((o, i) => {
+            const btn = document.createElement('button');
+            btn.innerText = o;
+            btn.onclick = () => check(i, btn);
+            opsCont.appendChild(btn);
+        });
+    }
+
+    function check(i, btn) {
+        const correct = questions[index].ans;
+        const allBtns = opsCont.querySelectorAll('button');
+        allBtns.forEach(b => b.disabled = true);
+
+        if(i === correct) {
+            btn.classList.add('correct');
+            score++;
+        } else {
+            btn.classList.add('wrong');
+            allBtns[correct].classList.add('correct');
+        }
+        nextBtn.style.display = "block";
+    }
+
+    nextBtn.onclick = () => {
+        index++;
+        if(index < questions.length) load();
+        else {
+            document.getElementById('options-container').style.display = "none";
+            qText.style.display = "none";
+            qNum.style.display = "none";
+            nextBtn.style.display = "none";
+            document.getElementById('result-screen').style.display = "block";
+            document.getElementById('final-score').innerText = `Puntaje: ${score} de 10`;
+            progress.style.width = "100%";
+        }
+    };
+
+    // Iniciar
+    load();
+</script>
+
+</body>
+</html>
