@@ -1,0 +1,75 @@
+:root {
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --success: #27ae60;
+    --error: #e74c3c;
+    --bg: #f4f7f6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--primary);
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid var(--secondary);
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+}
+
+.question-block {
+    margin-bottom: 25px;
+    padding: 15px;
+    border-left: 5px solid var(--secondary);
+    background: #f9f9f9;
+}
+
+.options label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.options label:hover {
+    background: #e1eef7;
+}
+
+button {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+.hidden { display: none; }
+
+#result {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px solid var(--success);
+    border-radius: 10px;
+}
