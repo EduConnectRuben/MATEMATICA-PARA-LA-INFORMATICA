@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evaluación P.A. | EduConectRuben</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +13,7 @@
         <header>
             <h2>Evaluación: Progresiones Aritméticas</h2>
             <h3>Docente: Rubén Condori - CEA Herman Ortiz C.</h3>
-            <p>Basico - Modulo: 3 - Tema 3</p>
+            <p class="subtitle">Básico - Módulo: 3 - Tema 3</p>
         </header>
 
         <form id="quiz-form">
@@ -22,8 +24,10 @@
 
         <div id="result" class="hidden">
             <h2>Resultado Final</h2>
-            <p id="scoreText"></p>
-            <button onclick="location.reload()">Reintentar</button>
+            <div id="scoreDisplay">
+                <p id="scoreText"></p>
+            </div>
+            <button class="retry-btn" onclick="location.reload()">Reintentar</button>
         </div>
     </div>
     <script src="script.js"></script>
